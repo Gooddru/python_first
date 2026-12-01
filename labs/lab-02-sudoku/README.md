@@ -1,5 +1,9 @@
 В этой работе требуется написать решатель Судоку. Правила игры в Судоку достаточно простые, вот пояснения с [Википедии](https://ru.wikipedia.org/wiki/Судоку):
 
+Исходный код находится в `src/`, тесты — в `tests/`, а примеры пазлов — в `data/`. Все команды с относительными путями выполняйте из каталога `labs/lab-02-sudoku/`.
+
+Запустить тесты можно командой `python -m unittest discover -s tests -t .`.
+
 Игровое поле представляет собой квадрат размером 9×9, разделённый на меньшие квадраты со стороной в 3 клетки. Таким образом, всё игровое поле состоит из 81 клетки. В них уже в начале игры стоят некоторые числа (от 1 до 9), называемые подсказками. От игрока требуется заполнить свободные клетки цифрами от 1 до 9 так, чтобы в каждой строке, в каждом столбце и в каждом малом квадрате 3×3 каждая цифра встречалась бы **только один раз**.
 
 
@@ -80,7 +84,7 @@ Got nothing
 Если вы перестали видеть сообщения с ошибками для функции `group()`, то давайте посмотрим как работает функция `read_sudoku()`. Запустите программу следующим образом (все пазлы также в репозитории):
 
 $ python \-i src/sudoku.py
-\>\>\> grid \= read\_sudoku('puzzle1.txt')  
+\>\>\> grid \= read\_sudoku('data/puzzle1.txt')
 \>\>\> from pprint import pprint as pp  
 \>\>\> pp(grid)  
 \[\['5', '3', '.', '.', '7', '.', '.', '.', '.'\],  
@@ -138,7 +142,7 @@ def get\_col(values, pos):
 
 def get\_block(values, pos):  
     """ Возвращает все значения из квадрата, в который попадает позиция pos  
-    \>\>\> grid \= read\_sudoku('puzzle1.txt')  
+    \>\>\> grid \= read\_sudoku('data/puzzle1.txt')
     \>\>\> get\_block(grid, (0, 1))  
     \['5', '3', '.', '6', '.', '.', '.', '9', '8'\]  
     \>\>\> get\_block(grid, (4, 7))  
@@ -170,7 +174,7 @@ def solve(grid):
     3\. Для каждого возможного значения:  
         3.1. Поместить это значение на эту позицию  
         3.2. Продолжить решать оставшуюся часть пазла  
-    \>\>\> grid \= read\_sudoku('puzzle1.txt')  
+    \>\>\> grid \= read\_sudoku('data/puzzle1.txt')
     \>\>\> solve(grid)  
     \[\['5', '3', '4', '6', '7', '8', '9', '1', '2'\], \['6', '7', '2', '1', '9', '5', '3', '4', '8'\], \['1', '9', '8', '3', '4', '2', '5', '6', '7'\], \['8', '5', '9', '7', '6', '1', '4', '2', '3'\], \['4', '2', '6', '8', '5', '3', '7', '9', '1'\], \['7', '1', '3', '9', '2', '4', '8', '5', '6'\], \['9', '6', '1', '5', '3', '7', '2', '8', '4'\], \['2', '8', '7', '4', '1', '9', '6', '3', '5'\], \['3', '4', '5', '2', '8', '6', '1', '7', '9'\]\]  
     """  
@@ -228,7 +232,7 @@ def find\_empty\_positions(grid):
 
 def find\_possible\_values(grid, pos):  
     """ Вернуть множество всех возможных значения для указанной позиции  
-    \>\>\> grid \= read\_sudoku('puzzles/puzzle1.txt')  
+    \>\>\> grid \= read\_sudoku('data/puzzle1.txt')
     \>\>\> values \= find\_possible\_values(grid, (0,2))  
     \>\>\> set(values) \== {'1', '2', '4'}  
     True  
@@ -243,8 +247,8 @@ def find\_possible\_values(grid, pos):
 
 Когда вы закончите работать над функциями, то выполните следующие команды:
 
-$ python \-i sudoku.py  
-\>\>\> grid \= read\_sudoku('puzzle1.txt')  
+$ python \-i src/sudoku.py
+\>\>\> grid \= read\_sudoku('data/puzzle1.txt')
 \>\>\> display(grid)  
 5 3 . |. 7 . |. . .  
 6 . . |1 9 5 |. . .  
@@ -348,7 +352,7 @@ def generate\_sudoku(N):
 import time
 
 if \_\_name\_\_ \== '\_\_main\_\_':  
-    for fname in ('puzzle1.txt', 'puzzle2.txt', 'puzzle3.txt'):  
+    for fname in ('data/puzzle1.txt', 'data/puzzle2.txt', 'data/puzzle3.txt'):
         grid \= read\_sudoku(fname)  
         start \= time.time()  
         solve(grid)  
@@ -375,7 +379,7 @@ def run\_solve(fname):
     print(f'{fname}: {end-start}')
 
 if \_\_name\_\_ \== "\_\_main\_\_":  
-    for fname in ('puzzle1.txt', 'puzzle2.txt', 'puzzle3.txt'):  
+    for fname in ('data/puzzle1.txt', 'data/puzzle2.txt', 'data/puzzle3.txt'):
     t \= threading.Thread(target=run\_solve, args=(fname,))  
     t.start()
 
@@ -390,7 +394,7 @@ puzzle2.txt required 7.912024021148682
 import multiprocessing
 
 if \_\_name\_\_ \== "\_\_main\_\_":  
-    for fname in ('puzzle1.txt', 'puzzle2.txt', 'puzzle3.txt'):  
+    for fname in ('data/puzzle1.txt', 'data/puzzle2.txt', 'data/puzzle3.txt'):
     p \= multiprocessing.Process(target=run\_solve, args=(fname,))  
     p.start()
 
@@ -403,10 +407,10 @@ puzzle2.txt: 6.155700922012329
 if \_\_name\_\_ \== "\_\_main\_\_":  
     N \= 5  
     for \_ in range(N):  
-    t \= threading.Thread(target=run\_solve, args=('puzzle2.txt',))  
+    t \= threading.Thread(target=run\_solve, args=('data/puzzle2.txt',))
     t.start()  
     for \_ in range(N):  
-        p \= multiprocessing.Process(target=run\_solve, args=('puzzle2.txt',))  
+        p \= multiprocessing.Process(target=run\_solve, args=('data/puzzle2.txt',))
         p.start()
 
 Еще один пример сравнения модулей можно найти по [этой](https://nathangrigg.com/2015/04/python-threading-vs-processes) ссылке.
@@ -430,7 +434,7 @@ async def run\_solve(fname):
 if \_\_name\_\_ \== '\_\_main\_\_':  
     loop \= asyncio.get\_event\_loop()  
     loop.run\_until\_complete(asyncio.gather(  
-        \*\[run\_solve(f'{fname}') for fname in ('puzzle1.txt', 'puzzle2.txt', 'puzzle3.txt')\]  
+        \*\[run\_solve(f'{fname}') for fname in ('data/puzzle1.txt', 'data/puzzle2.txt', 'data/puzzle3.txt')\]
     ))  
     loop.close()
 

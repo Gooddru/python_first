@@ -1,30 +1,19 @@
-# ✨ Алгоритмы шифрования
+# Алгоритмы шифрования
 
-## 📌 Прежде чем приступить к выполнению работы
+В работе рассматриваются шифры Цезаря и Виженера, а также RSA. Исходный код находится в `src/`, тесты — в `tests/`.
 
-Перед началом выполнения заданий:
+Все команды с относительными путями выполняйте из каталога `labs/lab-01-encryption/`.
+
+Для пошагового выполнения создайте рабочую ветку от `main`:
 
 ```bash
-$ cd путь/к/рабочей_директории
-$ workon venv
+git checkout -b feature/caesar main
 ```
 
-Создайте ветку разработки:
+Проверить тесты можно командой:
 
 ```bash
-(venv) $ git checkout -b develop master
-```
-
-Создайте ветку новой функциональности:
-
-```bash
-(venv) $ git checkout -b feature/caesar develop
-```
-
-Создайте папку:
-
-```bash
-(venv) $ mkdir homework01
+python -m unittest discover -s tests -t .
 ```
 
 ---
@@ -105,7 +94,7 @@ $ pep8 src/caesar.py
 🔀 Слияние:
 
 ```bash
-(venv) $ git checkout develop
+(venv) $ git checkout main
 (venv) $ git merge --no-ff feature/caesar
 ```
 
@@ -162,8 +151,8 @@ def decrypt_vigenere(ciphertext, keyword):
 📁 Создайте ветку и файл:
 
 ```bash
-(venv) $ git checkout -b feature/vigener develop
-(venv) $ git add homework01/vigener.py
+(venv) $ git checkout -b feature/vigenere main
+(venv) $ git add src/vigenere.py
 (venv) $ git commit -m "Добавлен шаблон для шифра Виженера"
 ```
 
@@ -171,8 +160,8 @@ def decrypt_vigenere(ciphertext, keyword):
 
 ```bash
 (venv) $ git commit -am "Реализованы функции encrypt_vigenere и decrypt_vigenere"
-(venv) $ git checkout develop
-(venv) $ git merge --no-ff feature/vigener
+(venv) $ git checkout main
+(venv) $ git merge --no-ff feature/vigenere
 ```
 
 ---
@@ -205,8 +194,8 @@ def is_prime(n):
 Создание ветки:
 
 ```bash
-(venv) $ git checkout -b feature/rsa develop
-(venv) $ git add homework01/rsa.py
+(venv) $ git checkout -b feature/rsa main
+(venv) $ git add src/rsa.py
 (venv) $ git commit -m "Добавлен шаблон для RSA шифрования"
 ```
 
@@ -280,14 +269,14 @@ def multiplicative_inverse(e, phi):
 Создание релиза:
 
 ```bash
-(venv) $ git checkout -b release-1.0 develop
+(venv) $ git checkout -b release-1.0 main
 (venv) $ git commit -m "Релиз 1.0"
 ```
 
-Слияние с `master`:
+Слияние с `main`:
 
 ```bash
-(venv) $ git checkout master
+(venv) $ git checkout main
 (venv) $ git merge --no-ff release-1.0
 (venv) $ git tag -a 1.0
 ```
