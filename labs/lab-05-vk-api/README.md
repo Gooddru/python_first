@@ -1,5 +1,7 @@
 # **Лабораторная работа №5. Работа с API ВКонтакте**
 
+Исходный код находится в `src/lab5/`, тесты — в `tests/`, а зависимости перечислены в `requirements.txt`. Запускайте команды с относительными путями из каталога `labs/lab-05-vk-api/`. Не сохраняйте реальные токены доступа в репозитории.
+
 Эта работа посвящена взаимодействию с [API ВКонтакте](https://vk.com/dev/manuals).
 
 **Замечание**: Если вы не знакомы с термином "API", то рекомендую прочитать статью: [What is an API? In English, please.](https://medium.freecodecamp.org/what-is-an-api-in-english-please-b880a3214a82)
@@ -8,20 +10,20 @@
 
 Запросы к API ВКонтакте имеют следующий формат ([из документации](https://vk.com/dev/api_requests)):
 
-[https://api.vk.com/method/METHOD\_NAME?PARAMETERS\&access\_token=ACCESS\_TOKEN\&v=V](https://api.vk.com/method/METHOD_NAME?PARAMETERS&access_token=ACCESS_TOKEN&v=V)
+[https://api.vk.com/method/METHOD\_NAME?PARAMETERS\&access\_token=ACCESS\_TOKEN\&v=V](https://api.vk.com/method/METHOD_NAME?PARAMETERS&access_token=YOUR_ACCESS_TOKEN&v=V)
 
 где:
 
 * METHOD\_NAME \- это название метода API, к которому Вы хотите обратиться.  
 * PARAMETERS \- входные параметры соответствующего метода API, последовательность пар name=value, объединенных амперсандом &.  
 * ACCESSS\_TOKEN \- ключ доступа.  
-* V \- используемая версия API (в настоящий момент 5.53).
+* V \- используемая версия API (в настоящий момент 5.199).
 
 Например, чтобы получить список друзей, с указанием их пола, нужно выполнить следующий запрос:
 
-[https://api.vk.com/method/friends.get?fields=sex\&access\_token=0394a2ede332c9a13eb82e9b24631604c31df978b4e2f0fbd2c549944f9d79a5bc866455623bd560732ab\&v=5.53](https://api.vk.com/method/friends.get?fields=sex&access_token=0394a2ede332c9a13eb82e9b24631604c31df978b4e2f0fbd2c549944f9d79a5bc866455623bd560732ab&v=5.53)
+[https://api.vk.com/method/friends.get?fields=sex\&access\_token=0394a2ede332c9a13eb82e9b24631604c31df978b4e2f0fbd2c549944f9d79a5bc866455623bd560732ab\&v=5.199](https://api.vk.com/method/friends.get?fields=sex&access_token=YOUR_ACCESS_TOKEN&v=5.199)
 
-**Внимание:** Токен доступа ненастоящий, поэтому этот запрос работать не будет.
+Вместо `YOUR_ACCESS_TOKEN` укажите собственный токен локально. Не публикуйте и не коммитьте его.
 
 Чтобы получить токен доступа вы можете воспользоваться написанным для вас скриптом access\_token.py следующим образом:
 
@@ -45,7 +47,7 @@ def get\_access\_token(client\_id, scope):
     assert client\_id \> 0, 'clinet\_id must be positive integer'  
     url \= """\\  
     [https://oauth.vk.com/authorize?client\_id={client\_id}&\\](https://oauth.vk.com/authorize?client_id={client_id}&\\)  
-    redirect\_uri=[https://oauth.vk.com/blank.hmtl&\\](https://oauth.vk.com/blank.hmtl&/)  
+    redirect\_uri=[https://oauth.vk.com/blank.html&\\](https://oauth.vk.com/blank.html&/)
     scope={scope}&\\  
     \&response\_type=token&\\  
     display=page\\  
@@ -93,7 +95,7 @@ query\_params \= {
     'fields': 'sex'  
 }
 
-query \= "{domain}/friends.get?access\_token={access\_token}\&user\_id={user\_id}\&fields={fields}\&v=5.53".format(\*\*query\_params)  
+query \= "{domain}/friends.get?access\_token={access\_token}\&user\_id={user\_id}\&fields={fields}\&v=5.199".format(\*\*query\_params)
 response \= requests.get(query)
 
 Функция requests.get выполняет [GET запрос](https://ru.wikipedia.org/wiki/HTTP#GET) и возвращает объект Response, который представляет собой ответ сервера на посланный нами запрос.
